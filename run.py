@@ -1,4 +1,4 @@
-"""Single GPU on-policy LoRA training and held-out evaluation. No vLLM required."""
+"""On-policy LoRA training and held-out evaluation."""
 import argparse, json, random, time, itertools, platform, subprocess
 from pathlib import Path
 from dataclasses import asdict
@@ -75,7 +75,7 @@ def main():
         opt.zero_grad(set_to_none=True); loss_sum=0.0; active=0
         active_tokens=sum(len(r.tokens) for g in gs if g.mixed for r in g.rows)
         # Single full on-policy gradient update: old/current ratio=1 at gradient evaluation.
-        # No KL or clipping; these are controlled loss components, not full paper recipes.
+        # The objective omits KL regularization and ratio clipping.
         for group in gs:
             adv=advantages([r.reward for r in group.rows],normalize=a.loss!='dr')
             if a.save_rollouts: emit('train-rollouts.jsonl',{'step':step,'problem':asdict(group.problem),'rollouts':[asdict(r) for r in group.rows]})

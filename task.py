@@ -1,4 +1,4 @@
-"""Contamination-resistant, exact-arithmetic Countdown task."""
+"""Countdown task generation and exact arithmetic verification."""
 import ast, random, re
 from fractions import Fraction
 from dataclasses import dataclass
@@ -36,7 +36,7 @@ def splits(seed=2901, train=2048, dev=64, test=128, ood=128):
     return result
 
 def verify(text, problem):
-    """Return binary reward and canonical expression family (or None). No eval."""
+    """Return binary reward and canonical expression family or None."""
     matches=re.findall(r'<answer>\s*(.*?)\s*</answer>',text,re.S)
     if len(matches)!=1 or len(matches[0])>160: return 0,None
     s=matches[0].strip()

@@ -1,4 +1,4 @@
-"""Sequential, resumable-by-skipping-completed-run sweep. Use --dry-run before compute."""
+"""Run a sequential sweep and skip completed configurations."""
 import argparse,subprocess,sys,shlex
 from pathlib import Path
 p=argparse.ArgumentParser(); p.add_argument('--root',default='runs/pilot'); p.add_argument('--model',default='Qwen/Qwen2.5-0.5B-Instruct'); p.add_argument('--revision',default='main'); p.add_argument('--seeds',type=int,nargs='+',default=[7,19,42]); p.add_argument('--groups',type=int,nargs='+',default=[2,4,8]); p.add_argument('--steps',type=int,default=50); p.add_argument('--budget',type=int,default=16); p.add_argument('--eval-count',type=int,default=32); p.add_argument('--eval-draws',type=int,default=8); p.add_argument('--max-new',type=int,default=96); p.add_argument('--dry-run',action='store_true'); p.add_argument('--include-components',action='store_true'); a=p.parse_args()

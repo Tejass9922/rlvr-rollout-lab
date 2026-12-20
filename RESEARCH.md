@@ -12,12 +12,8 @@ Enumerate valid expression trees using the supplied numbers exactly once. Canoni
 - Filtering retains groups with both successful and unsuccessful attempts. Charge discarded responses to the same budget. With a fixed loss denominator and identical draws, removing zero-advantage groups leaves the gradient unchanged.
 - The pilot policy probes multiple prompts and allocates the remaining draws to one prompt, preferring a mixed pilot. This changes the sampling distribution.
 
-## Controls and scope
+## Controls
 
-Start with a frozen-policy probe on development prompts. Sweep group sizes 2, 4 and 8 at 16 generated responses per update across three seeds. Record generated tokens separately because response lengths vary. Evaluate 3-number prompts and 4-number distribution shifts separately. Hold out test prompts while choosing hyperparameters.
+The primary sweep uses group sizes of 2, 4 and 8 with 16 responses per update across three seeds. Response lengths vary, so the analysis tracks generated tokens separately. Evaluation separates three-number prompts from four-number prompts to measure generalization.
 
-The training loop takes a single on-policy step per batch. Its group-normalized objective omits clipping and KL penalties. The comparison arms isolate loss normalization, group filtering and pilot selection. They do not reproduce full training recipes.
-
-## Pending validation
-
-GPU training, matched token budgets, seed-level uncertainty estimates and coverage at a matched number of correct samples remain open. The repository contains no model performance claims.
+The training loop takes a single on-policy step per batch. Its group-normalized objective omits clipping and KL penalties. The comparison arms isolate loss normalization, group filtering and pilot selection.

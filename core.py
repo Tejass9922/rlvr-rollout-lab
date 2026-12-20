@@ -18,9 +18,7 @@ class Group:
     def mixed(self): return 0 < sum(r.reward for r in self.rows) < len(self.rows)
 
 def collect(problems, sample, budget, g, policy):
-    """All sampled responses count, including rejected pilots. Each update is on-policy.
-    pilot: simplified pilot-commit proxy, not authors' exact implementation.
-    """
+    """Count all responses against the budget, including discarded pilot draws."""
     groups=[]; generated=[]; it=iter(problems)
     def draw(p,n):
         rows=sample(p,n)
